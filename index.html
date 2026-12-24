@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="دليل الصبايا">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>دليل الصبايا</title>
+<style>
+html,body{margin:0;height:100%;font-family:sans-serif;background:#fff}
+iframe{border:0;width:100%;height:100vh;height:100dvh;display:block}
+#setup{display:none;max-width:420px;margin:0 auto;padding:40px 20px;text-align:center}
+#setup img{width:140px}
+input,button{box-sizing:border-box;width:100%;font-size:1rem;padding:13px;border-radius:12px;border:1px solid #cbd5e1;margin-top:10px}
+button{background:#14213d;color:#fff}
+</style>
+</head>
+<body>
+<div id="setup">
+<img src="icon-192.png" alt="">
+<h2>دليل الصبايا</h2>
+<p>الصق رابط التقرير مرة واحدة فقط</p>
+<input id="u" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+<button onclick="save()">حفظ وفتح</button>
+<p id="m"></p>
+</div>
+<script>
+var ok = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/;
+function open_(url){var f=document.createElement('iframe');f.src=url;f.title='دليل الصبايا';document.body.innerHTML='';document.body.appendChild(f)}
+function save(){var v=document.getElementById('u').value.trim();if(!ok.test(v)){document.getElementById('m').textContent='الرابط غير صحيح، يجب أن ينتهي بـ /exec';return}try{localStorage.setItem('url',v)}catch(e){}open_(v)}
+var s=null;try{s=localStorage.getItem('url')}catch(e){}
+if(s&&ok.test(s))open_(s);else document.getElementById('setup').style.display='block';
+</script>
+</body>
+</html>
