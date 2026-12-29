@@ -35,7 +35,8 @@ var ok = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$
 function open_(url){var f=document.createElement('iframe');f.src=url;f.title='دليل الصبايا';document.body.innerHTML='';document.body.appendChild(f)}
 function save(){var v=document.getElementById('u').value.trim();if(!ok.test(v)){document.getElementById('m').textContent='الرابط غير صحيح، يجب أن ينتهي بـ /exec';return}try{localStorage.setItem('url',v)}catch(e){}open_(v)}
 var s=null;try{s=localStorage.getItem('url')}catch(e){}
-if(s&&ok.test(s))open_(s);else document.getElementById('setup').style.display='block';
+// رابط التقرير الافتراضي، حتى لا يلصق أحد شيئاً
+open_(s&&ok.test(s)?s:'https://script.google.com/macros/s/AKfycbyeERQnYYPWhcxi0pFgl8FZdTQDoDNq1df6FP__jwX7QsqoxTDE0TafEwcIEXq5fRIRCQ/exec');
 </script>
 </body>
 </html>
